@@ -1,23 +1,23 @@
 # P4 replication package (Plan A: net-cost coverage)
 
-This package reproduces every table and figure of the paper. It requires Python 3 with `numpy` and `matplotlib`; it uses no external data, network access, or random numbers. All scripts resolve paths relative to their own location, so they can be run from any directory.
+This package reproduces every table and figure of the paper. Tested with Python 3.12.11, NumPy 1.26.4, and Matplotlib 3.11.0 (other Python 3 versions with NumPy/Matplotlib should also work); it uses no external data, network access, or random numbers. All scripts resolve paths relative to their own location, so they can be run from any directory.
 
 Run from the package root:
 
     python3 china_macro_model_p4.py          # built-in parity and accounting checks
     python3 run_p4_model_zoo.py             # outputs/p4_zoo_ceiling.csv, p4_zoo_gA_grid.csv, p4_zoo_passset.csv (Table 4, Figure 1)
-    python3 run_p4_kappa_frontier.py        # outputs/p4_e3_kappa_surface.csv (Tables 5-6, Figure 3)
+    python3 run_p4_kappa_frontier.py        # outputs/p4_e3_kappa_surface.csv (Tables 5-6; data for Figures 2-3; figures rendered by `make_p4_figures.py`)
     python3 run_p4_highspeed_frontier.py    # outputs/p4_e7_highspeed_frontier.csv (Table 5, Figure 2)
     python3 run_p4_sensitivity.py           # outputs/p4_e4_sensitivity.csv (Table 7, Figure 5)
-    python3 run_p4_bridge.py                # outputs/p4_e6_bridge.csv (Table 8)
-    python3 run_p4_alt_calibration.py       # outputs/p4_e8_alt_calibration.csv (Table 12)
+    python3 run_p4_bridge.py                # outputs/p4_e6_bridge.csv (Table 9)
+    python3 run_p4_alt_calibration.py       # outputs/p4_e8_alt_calibration.csv (Table 13)
     python3 run_p4_highga.py                # outputs/p4_e1_highga_finance.csv, p4_e2_approp_star_finance.csv
-    python3 run_p4_accounting_robustness.py # outputs/p4_e9_accounting_robustness.csv (Table 10, Appendix C)
+    python3 run_p4_accounting_robustness.py # outputs/p4_e9_accounting_robustness.csv (Table 11, accounting appendix)
     python3 make_p4_figures.py              # figures/fig1..fig5 (.pdf vector and .png 300 dpi)
 
 The bundled `outputs/` and `figures/` are the results of these scripts.
 
-Definition 2 of the paper uses net-cost coverage: `Omega_t = A_avail_t / B_net_t`, with `A_avail_t = kappa * Y_t` on the GDP base and `B_net_t = es_fiscal_t + w_W * EW_t + TM_t`, where state-enterprise own output `Y^S_t` and soft credit are netted out of the statutory bill. The model's `phase2_success` flag implements this criterion (Omega_t >= 1 for all t >= 1, consumption floor, no debt crash, no social-pressure crash). The previous gross-bill criterion against total output `kappa * Y^tot_t / B_t` is retained as `phase2_success_gross` and is used only by `run_p4_accounting_robustness.py`, which decomposes the headline frontier into the four combinations of gross/net bill and `Y^tot`/`Y` base (Table 10).
+Definition 2 of the paper uses net-cost coverage: `Omega_t = A_avail_t / B_net_t`, with `A_avail_t = kappa * Y_t` on the GDP base and `B_net_t = es_fiscal_t + w_W * EW_t + TM_t`, where state-enterprise own output `Y^S_t` and soft credit are netted out of the statutory bill. The model's `phase2_success` flag implements this criterion (Omega_t >= 1 for all t >= 1, consumption floor, no debt crash, no social-pressure crash). The previous gross-bill criterion against total output `kappa * Y^tot_t / B_t` is retained as `phase2_success_gross` and is used only by `run_p4_accounting_robustness.py`, which decomposes the headline frontier into the four combinations of gross/net bill and `Y^tot`/`Y` base (Table 11).
 
 `run_p4_model_zoo.py` reports the main-grid critical speeds as first-failure thresholds: a 0.001-step scan on [0.001, 1.0] locates the first pass-to-fail bracket and 24 bisection iterations refine it, so no monotonicity is assumed; the 1.5 test limit is checked separately for models that pass at 1.0. The full pass sets on [0.001, 1.5] at a 0.001 step are in `outputs/p4_zoo_passset.csv`: model M3 (mixed regime at kappa = 0.50) passes 0.001-1.153, fails 1.154-1.316 (a coverage-bound window, Omega_min = 0.976 at g_A = 1.20, period 5), and passes again 1.317-1.50; it therefore reaches the 1.5 test limit. Model M2 (workfare only) passes 0.001-0.404, fails 0.405-0.433, re-enters 0.434-0.440, and fails again from 0.441. Model M3b (mixed regime at kappa = 0.55) and model M4 (pure transfers at kappa = 0.50) pass every speed up to 1.5.
 
