@@ -1,0 +1,16 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.pyc
+
+# OS / editor
+.DS_Store
+*.bak
+
+# Temporary build / run logs (bundled outputs/ CSVs and figures are tracked)
+*.log
+
+# Secrets / credentials
+.env
+*token*
+*secret*
