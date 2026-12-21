@@ -24,3 +24,16 @@ Definition 2 of the paper uses net-cost coverage: `Omega_t = A_avail_t / B_net_t
 `run_p4_highspeed_frontier.py` computes the frontier on a 23-speed grid through g_A = 1.50 and its envelope: (0.5755, 0.5432, 0.5122, 0.4794, 0.4465) at tau = 0, 0.25, 0.50, 0.75, 1.00 over the full range, and (0.5451, 0.5142, 0.4832, 0.4523, 0.4214) on the main grid g_A <= 1.0. `run_p4_bridge.py` measures the residual gap of the mixed regime at kappa = 0.50: the gap is zero at every tested speed from 0.56 to 1.0 (so the on-demand bridge is never drawn), and at g_A = 1.20 the gap is 0.0163 of GDP in period 5, which a 2 percent on-demand draw closes (Omega_min = 1.000).
 
 `china_macro_model_p4.py` loads the read-only engine in `engine/double_task_sim_unified.py`; `run_p4_highga.py` documents the tax-erosion invariance reported in the limitations section.
+## V4 increments (2026-12-21)
+- `run_p4_muTM_sensitivity.py`: sensitivity to the transfer-consumption conversion
+  rate mu_TM over 0.30-0.80 (tau=0.50 headline mixed regime); writes
+  `outputs/p4_muTM_sensitivity.csv`, `outputs/p4_muTM_passset.csv`, and
+  `figures/fig_muTM_sensitivity.{png,pdf}`. Run logs in `v4_run_logs/`.
+- `run_p4_L438_backsource.py`: 0.002-step fine grid around the coverage trough near
+  g_A=0.89-0.90; writes `outputs/p4_L438_backsource.csv`.
+- `run_p4_L523_accounting.py`: same-base and cross-base gross/net accounting gaps;
+  reads `outputs/p4_e9_accounting_robustness.csv` and writes
+  `outputs/p4_L523_accounting_gaps.csv`.
+- Baseline alignment: before adding increments, `run_p4_kappa_frontier.py` regenerates
+  `p4_e3_kappa_surface.csv` byte-for-byte (SHA-256
+  9310c83c3970aece4b6d6ddca42b535599e64e2e3e4cb236965a6dd96b8b615e).
