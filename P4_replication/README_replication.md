@@ -13,7 +13,11 @@ Run from the package root:
     python3 run_p4_alt_calibration.py       # outputs/p4_e8_alt_calibration.csv (Supplementary Table S7)
     python3 run_p4_highga.py                # outputs/p4_e1_highga_finance.csv, p4_e2_approp_star_finance.csv
     python3 run_p4_accounting_robustness.py # outputs/p4_e9_accounting_robustness.csv (Supplementary Table S5, Supplementary Appendix SC)
-    python3 make_p4_figures.py              # figures/fig1..fig5 (.pdf vector and .png 300 dpi); fig6 is written by run_p4_muTM_sensitivity.py
+    python3 run_p4_L438_backsource.py       # outputs/p4_L438_backsource.csv (fine-grid coverage back-source, main Section 7.4)
+    python3 run_p4_L523_accounting.py       # reads p4_e9_accounting_robustness.csv; writes outputs/p4_L523_accounting_gaps.csv (main Section 9)
+    python3 run_p4_diagnostics.py           # outputs/p4_v44_diagnostics.csv (v4.4 boundary diagnostics: infeasible corners, fine-grid kappa*, M1 gate)
+    python3 run_p4_muTM_sensitivity.py      # outputs/p4_muTM_sensitivity.csv, p4_muTM_passset.csv, figures/fig_muTM_sensitivity.{pdf,png} (main Table 6, Supplementary Figure S2)
+    python3 make_p4_figures.py              # figures/fig1..fig5 (.pdf vector and .png 300 dpi); SI Figure S2 is written by run_p4_muTM_sensitivity.py
 
 The bundled `outputs/` and `figures/` are the results of these scripts.
 
@@ -44,3 +48,11 @@ Definition 2 of the paper uses net-cost coverage: `Omega_t = A_avail_t / B_net_t
 - Structure-only split of the v4.2 manuscript into a main manuscript and separate Supplementary Material. Main-text tables: 1-6; main figures: 1-4; supplementary tables: S1-S7; supplementary figures: S1-S2; appendices SA-SE.
 - This README_replication.md is the only changed file in the replication package; all model scripts, engines, CSV outputs, figure files, and run logs are byte-identical to v4.2.
 - GitHub release tag: `v2026-12-21-v4.3`.
+
+
+## V4.4 release note (2026-12-22)
+- R7-confirmed text/metadata fixes only: no model, parameter, numerical result, or experimental logic change. The model, engine, and all pre-existing CSV outputs are unchanged in values.
+- Regenerated main Figures 1, 2, 4 and Supplementary Figure S1: neutral titles/suptitles, removal of the duplicate baseline label in Figure 1, and complete tau=0/tau=0.5 legends in Figure S1(a); alt text and captions updated accordingly.
+- Added `run_p4_diagnostics.py` and `outputs/p4_v44_diagnostics.csv` for the R7-requested boundary diagnostics (six infeasible sensitivity corners, fine-grid kappa* points, and the M1 employment-share knife edge).
+- Removed the obsolete prior-round environment-record file; no script or data file referenced it.
+- Release tag: `v2026-12-21-v4.4`.

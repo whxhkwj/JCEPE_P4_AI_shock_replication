@@ -81,8 +81,7 @@ for yy, (lab, v, cap, txt) in zip(y, bars):
 ax.set_yticks(y); ax.set_yticklabels([b[0] for b in bars], fontsize=8)
 ax.set_xlim(0, 1.75); ax.set_xlabel('Critical substitution speed $g_A^*$')
 ax.axvline(0.1442, color=C['red'], ls=':', lw=1)
-ax.text(0.32, 6.0, 'companion baseline', color=C['red'], fontsize=7.5, va='center')
-ax.set_title('Ceiling moves from the early gate to the appropriation frontier', fontsize=9.5, loc='left')
+ax.set_title('Critical substitution speed by model variant', fontsize=9.5, loc='left')
 save(fig, 'fig1_ceiling_bar')
 
 # ---------------- fig2: kappa* frontier ----------------
@@ -96,10 +95,10 @@ for j, ts in enumerate(taus):
     v = [float(r['kappa_star']) for r in rows if abs(float(r['trans_share']) - ts) < 1e-9]
     ax.plot(gs, v, '-o', ms=2.4, lw=1.6, color=cols[j], label='$\\tau$ = %.2f ($\\bar{\\kappa}$=%.4f)' % (ts, env[ts]))
 ax.axhspan(env[0.0], 0.64, color=C['green'], alpha=0.12)
-ax.text(0.12, 0.585, 'shock-proof region: $\\kappa \\geq$ %.4f\n(all tested speeds up to $g_A$=1.5 pass)' % env[0.0], color=C['green'], fontsize=8.0)
+ax.text(0.12, 0.585, 'shock-proof region: $\\kappa \\geq$ %.4f' % env[0.0], color=C['green'], fontsize=8.0)
 ax.set_xlim(0.08, 1.56); ax.set_ylim(0.25, 0.64)
 ax.set_xlabel('AI substitution speed $g_A$'); ax.set_ylabel('Critical appropriation share $\\kappa^*(g_A,\\tau)$')
-ax.set_title('Appropriation frontier: rises, hump at high speed, then declines', fontsize=9.2, loc='left')
+ax.set_title('Critical claim share by substitution speed and transfer share', fontsize=9.2, loc='left')
 ax.legend(loc='lower right', frameon=False, fontsize=7.0, ncol=2)
 save(fig, 'fig2_kappa_frontier')
 
@@ -151,7 +150,7 @@ axs[0, 1].annotate('$\\Omega\\geq 1$', xy=(2, 1.12), fontsize=7, color=C['red'])
 axs[0, 1].set_ylim(0.9, 2.6)
 axs[1, 0].annotate('early gate 0.50', xy=(1.2, 0.54), fontsize=7, color=C['red'])
 axs[1, 1].annotate('$d^{cap}$=0.73', xy=(20, 0.745), fontsize=7, color=C['red'])
-fig.suptitle('Time paths at $g_A$=0.50, $\\tau$=0.50: the net-cost coverage trough is at $t$=9 and stays above one', fontsize=9.5, x=0.02, ha='left')
+fig.suptitle('Time paths at $g_A$=0.50, $\\tau$=0.50', fontsize=9.5, x=0.02, ha='left')
 fig.tight_layout(rect=(0, 0, 1, 0.96))
 save(fig, 'fig4_time_paths')
 
@@ -171,15 +170,15 @@ def series(block, ts, g, param=None):
     o = np.argsort(xs); return np.array(xs)[o], np.array(ys)[o]
 
 
-fig, axs = plt.subplots(1, 3, figsize=(10.2, 3.1))
+fig, axs = plt.subplots(1, 3, figsize=(10.2, 3.5))
 ax = axs[0]
 for g, cc, mk in [(0.145, C['blue'], 'o'), (0.30, C['orange'], 's'), (0.60, C['red'], '^')]:
     x, yv = series('wW', 0.0, g)
     x2, y2 = series('wW', 0.5, g)
     ax.plot(x, yv, '-' + mk, ms=4, color=cc, label='$g_A$=%.3f, $\\tau$=0' % g)
-    ax.plot(x2, y2, '--' + mk, ms=4, color=cc, mfc='white')
-ax.set_title('(a) Wage bill $w_W$ ($\\tau$=0 solid, .5 dashed)', fontsize=8.5, loc='left')
-ax.set_xlabel('$w_W$'); ax.set_ylabel('$\\kappa^*$'); ax.legend(frameon=False, fontsize=6.5)
+    ax.plot(x2, y2, '--' + mk, ms=4, color=cc, mfc='white', label='$g_A$=%.3f, $\\tau$=.5' % g)
+ax.set_title('(a) Workfare wage $w_W$ ($\\tau$=0 solid, .5 dashed)', fontsize=8.5, loc='left')
+ax.set_xlabel('$w_W$'); ax.set_ylabel('$\\kappa^*$'); ax.legend(frameon=False, fontsize=5.5, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.24))
 ax = axs[1]
 for g, cc, mk in [(0.145, C['blue'], 'o'), (0.30, C['orange'], 's'), (0.60, C['red'], '^')]:
     x, yv = series('resp', 0.5, g)
