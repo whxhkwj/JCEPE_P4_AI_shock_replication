@@ -5,23 +5,23 @@ This package reproduces every table and figure of the paper. Tested with Python 
 Run from the package root:
 
     python3 china_macro_model_p4.py          # built-in parity and accounting checks
-    python3 run_p4_model_zoo.py             # outputs/p4_zoo_ceiling.csv, p4_zoo_gA_grid.csv, p4_zoo_passset.csv (Table 4, Figure 1)
-    python3 run_p4_kappa_frontier.py        # outputs/p4_e3_kappa_surface.csv (Tables 5-6; data for Figures 2-3; figures rendered by `make_p4_figures.py`)
-    python3 run_p4_highspeed_frontier.py    # outputs/p4_e7_highspeed_frontier.csv (Table 5, Figure 2)
-    python3 run_p4_sensitivity.py           # outputs/p4_e4_sensitivity.csv (Table 7, Figure 5)
-    python3 run_p4_bridge.py                # outputs/p4_e6_bridge.csv (Table 9)
-    python3 run_p4_alt_calibration.py       # outputs/p4_e8_alt_calibration.csv (Table 13)
+    python3 run_p4_model_zoo.py             # outputs/p4_zoo_ceiling.csv, p4_zoo_gA_grid.csv, p4_zoo_passset.csv (main Table 4, main Figure 1; pass-set note to main Table 4)
+    python3 run_p4_kappa_frontier.py        # outputs/p4_e3_kappa_surface.csv (main Table 5 and Supplementary Table S1; data for main Figures 2-3; figures rendered by `make_p4_figures.py`)
+    python3 run_p4_highspeed_frontier.py    # outputs/p4_e7_highspeed_frontier.csv (main Table 5, main Figure 2)
+    python3 run_p4_sensitivity.py           # outputs/p4_e4_sensitivity.csv (Supplementary Table S2, Supplementary Figure S1)
+    python3 run_p4_bridge.py                # outputs/p4_e6_bridge.csv (Supplementary Table S3)
+    python3 run_p4_alt_calibration.py       # outputs/p4_e8_alt_calibration.csv (Supplementary Table S7)
     python3 run_p4_highga.py                # outputs/p4_e1_highga_finance.csv, p4_e2_approp_star_finance.csv
-    python3 run_p4_accounting_robustness.py # outputs/p4_e9_accounting_robustness.csv (Table 11, accounting appendix)
-    python3 make_p4_figures.py              # figures/fig1..fig5 (.pdf vector and .png 300 dpi)
+    python3 run_p4_accounting_robustness.py # outputs/p4_e9_accounting_robustness.csv (Supplementary Table S5, Supplementary Appendix SC)
+    python3 make_p4_figures.py              # figures/fig1..fig5 (.pdf vector and .png 300 dpi); fig6 is written by run_p4_muTM_sensitivity.py
 
 The bundled `outputs/` and `figures/` are the results of these scripts.
 
-Definition 2 of the paper uses net-cost coverage: `Omega_t = A_avail_t / B_net_t`, with `A_avail_t = kappa * Y_t` on the GDP base and `B_net_t = es_fiscal_t + w_W * EW_t + TM_t`, where state-enterprise own output `Y^S_t` and soft credit are netted out of the statutory bill. The model's `phase2_success` flag implements this criterion (Omega_t >= 1 for all t >= 1, consumption floor, no debt crash, no social-pressure crash). The previous gross-bill criterion against total output `kappa * Y^tot_t / B_t` is retained as `phase2_success_gross` and is used only by `run_p4_accounting_robustness.py`, which decomposes the headline frontier into the four combinations of gross/net bill and `Y^tot`/`Y` base (Table 11).
+Definition 2 of the paper uses net-cost coverage: `Omega_t = A_avail_t / B_net_t`, with `A_avail_t = kappa * Y_t` on the GDP base and `B_net_t = es_fiscal_t + w_W * EW_t + TM_t`, where state-enterprise own output `Y^S_t` and soft credit are netted out of the statutory bill. The model's `phase2_success` flag implements this criterion (Omega_t >= 1 for all t >= 1, consumption floor, no debt crash, no social-pressure crash). The previous gross-bill criterion against total output `kappa * Y^tot_t / B_t` is retained as `phase2_success_gross` and is used only by `run_p4_accounting_robustness.py`, which decomposes the headline frontier into the four combinations of gross/net bill and `Y^tot`/`Y` base (Supplementary Table S5).
 
 `run_p4_model_zoo.py` reports the main-grid critical speeds as first-failure thresholds: a 0.001-step scan on [0.001, 1.0] locates the first pass-to-fail bracket and 24 bisection iterations refine it, so no monotonicity is assumed; the 1.5 test limit is checked separately for models that pass at 1.0. The full pass sets on [0.001, 1.5] at a 0.001 step are in `outputs/p4_zoo_passset.csv`: model M3 (mixed regime at kappa = 0.50) passes 0.001-1.153, fails 1.154-1.316 (a coverage-bound window, Omega_min = 0.976 at g_A = 1.20, period 5), and passes again 1.317-1.50; it therefore reaches the 1.5 test limit. Model M2 (workfare only) passes 0.001-0.404, fails 0.405-0.433, re-enters 0.434-0.440, and fails again from 0.441. Model M3b (mixed regime at kappa = 0.55) and, at the baseline transfer conversion mu_TM = 0.50, model M4 (pure transfers at kappa = 0.50) pass every speed up to 1.5; at mu_TM = 0.30 the pure-transfer channel fails the consumption floor at tau = 1 (minimum consumption 0.2501 < 0.30) even at kappa = 1.0, and recovers for mu_TM >= 0.40.
 
-`run_p4_highspeed_frontier.py` computes the frontier on a 23-speed grid through g_A = 1.50 and its envelope: (0.5755, 0.5432, 0.5122, 0.4794, 0.4465) at tau = 0, 0.25, 0.50, 0.75, 1.00 over the full range, and (0.5451, 0.5142, 0.4832, 0.4523, 0.4214) on the main grid g_A <= 1.0. The v4.2 release is documentation-only: abstract, cover letter, and calibration-source notes are clarified; the model, scripts, CSV outputs, and figures are unchanged from v4.1.
+`run_p4_highspeed_frontier.py` computes the frontier on a 23-speed grid through g_A = 1.50 and its envelope: (0.5755, 0.5432, 0.5122, 0.4794, 0.4465) at tau = 0, 0.25, 0.50, 0.75, 1.00 over the full range, and (0.5451, 0.5142, 0.4832, 0.4523, 0.4214) on the main grid g_A <= 1.0. The v4.2 release is documentation-only: abstract, cover letter, and calibration-source notes are clarified; the model, scripts, CSV outputs, and figures are unchanged from v4.1. The v4.3 release is a structure-only main-manuscript/Supplementary Material split: main-text tables are renumbered 1-6 and figures 1-4, supplementary tables S1-S7 and figures S1-S2; model, scripts, CSV outputs, and figures are unchanged from v4.2.
 
 `run_p4_bridge.py` measures the residual gap of the mixed regime at kappa = 0.50: the gap is zero at every tested speed from 0.56 to 1.0 (so the on-demand bridge is never drawn), and at g_A = 1.20 the gap is 0.0163 of GDP in period 5, which a 2 percent on-demand draw closes (Omega_min = 1.000).
 
@@ -39,3 +39,8 @@ Definition 2 of the paper uses net-cost coverage: `Omega_t = A_avail_t / B_net_t
 - Baseline alignment: before adding increments, `run_p4_kappa_frontier.py` regenerates
   `p4_e3_kappa_surface.csv` byte-for-byte (SHA-256
   9310c83c3970aece4b6d6ddca42b535599e64e2e3e4cb236965a6dd96b8b615e).
+
+## V4.3 release note (2026-12-21)
+- Structure-only split of the v4.2 manuscript into a main manuscript and separate Supplementary Material. Main-text tables: 1-6; main figures: 1-4; supplementary tables: S1-S7; supplementary figures: S1-S2; appendices SA-SE.
+- This README_replication.md is the only changed file in the replication package; all model scripts, engines, CSV outputs, figure files, and run logs are byte-identical to v4.2.
+- GitHub release tag: `v2026-12-21-v4.3`.
