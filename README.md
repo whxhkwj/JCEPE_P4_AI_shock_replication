@@ -2,7 +2,8 @@
 
 - **Author:** Fang Duan, College of Information Science and Engineering, Huaqiao University, 668 Jimei Avenue, Jimei District, Xiamen 361021, Fujian, China; `duan.fang@hqu.edu.cn`
 - **Version date:** 2026-12-21
-- **Corresponding submission package:** `JCEPE_OUP_submission_20261221_final_v2.zip` (SHA256: `TO BE BACKFILLED after package build`)
+- **Repository:** https://github.com/whxhkwj/JCEPE_P4_AI_shock_replication (tag `v2026-12-21`)
+- **Previous submission package:** `JCEPE_OUP_submission_20261221_final.zip`, SHA256 `17517c795335cb24555d70a56c90a672cb3737bb8d9b3ad9e8ea3593f3a1b0a0` (the current v2 package hash is recorded in the submission report and is not embedded here to avoid a self-referential digest).
 - **Journal:** Journal of Comparative Economics: Political Economy (JCEPE), Research Article.
 
 ## Contents
